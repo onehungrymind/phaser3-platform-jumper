@@ -1,3 +1,4 @@
+import Phaser from 'phaser';
 import { Boot } from './Boot';
 import { Play } from './Play';
 

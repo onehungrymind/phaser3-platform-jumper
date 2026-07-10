@@ -1,3 +1,4 @@
+import Phaser from 'phaser';
 import { Play } from './Play';
 
 const SPIDER_SPEED = 100;

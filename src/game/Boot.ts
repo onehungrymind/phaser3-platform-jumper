@@ -1,3 +1,4 @@
+import Phaser from 'phaser';
 import level1 from '../data/level1.json';
 import level2 from '../data/level2.json';
 

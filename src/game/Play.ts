@@ -1,3 +1,4 @@
+import Phaser from 'phaser';
 import { Level } from './Level';
 import { Hero } from './Hero';
 import { Spider } from './Spider';

@@ -1,3 +1,4 @@
+import Phaser from 'phaser';
 import { Play } from './Play';
 
 export class Hero extends Phaser.Physics.Arcade.Sprite {
