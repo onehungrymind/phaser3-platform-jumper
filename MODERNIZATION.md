@@ -3,6 +3,34 @@
 Companion to the [Phaser 3 Platform Jumper Workshop](https://idyllic-torrone-cf0e08.netlify.app/).
 Plan authored 2026-07-10.
 
+## ✅ Execution status (2026-07-10)
+
+All four stages executed. Git history re-initialized with a commit per stage.
+
+| Stage | Status | Marker |
+|-------|--------|--------|
+| 0 Reproducibility baseline | ✅ done | commit `Stage 0` |
+| 1 Phaser 3.90 + tooling     | ✅ done | commit `Stage 1` |
+| 2 Verify 3.90 + fix bugs    | ✅ done | tag `v1.0-phaser3` (branch `main`) |
+| 3 Phaser 4.2 migration      | ✅ done | tag `v2.0-phaser4` (branch `phaser4`) |
+
+**Branch layout:** `main` = Phaser 3.90 (presentable). `phaser4` = Phaser 4.2.1.
+Both boot cleanly in Chrome with 0 console errors and 0 failed asset requests;
+movement, jump, coin collection + scoring, RetroFont HUD all verified via screenshots.
+
+**Phaser 4 migration findings (beyond the original plan):**
+- Phaser 4's ESM build no longer sets a `window.Phaser` global → every module now
+  has an explicit `import Phaser from 'phaser'` (fixes runtime `Phaser is not defined`).
+- Phaser 4's generated `.d.ts` trips strict lib-checking → added `skipLibCheck: true`.
+- Renderer rewrite caused **no** visual/behavioral regressions; RetroFont, tweens,
+  animations, arcade physics all work unchanged.
+
+**Not yet done (optional polish, tracked below as Stage 4 + Stage 3 step 5):**
+- `noImplicitAny` still `false`; the pervasive `any`s are not yet typed.
+- README still carries the "DRAFT" disclaimer; lifecycle `console.log`s remain.
+- Explicit Phaser imports were added on `phaser4` only; `main` still relies on the
+  ambient global (works, but could be backported for consistency).
+
 ## Goal
 
 Revive this workshop project, bring it up to modern releases, and make it presentable
