@@ -158,16 +158,18 @@ export class Play extends Phaser.Scene {
   gotoNextLevel() {
     this.reset();
     this.currentLevel =
-      this.currentLevel < LEVEL_COUNT ? ++this.currentLevel : 1;
+      this.currentLevel < LEVEL_COUNT ? this.currentLevel + 1 : 1;
 
+    // Restart the scene once the fade completes; create() re-reads
+    // currentLevel and rebuilds a fresh Level for the new level.
+    // Use once() so the listener does not accumulate across transitions.
     this.cameras.main.fade(1000);
-    this.cameras.main.on('camerafadeoutcomplete', (camera, effect) => {
-      this.scene.start('Play');
-      this.gotoLevel(this.currentLevel);
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      this.scene.restart();
     });
   }
 
-  gotoLevel(level) {
+  gotoLevel(level: number) {
     this.level.loadLevel(this.cache.json.get(`level:${level}`));
   }
 
@@ -175,7 +177,7 @@ export class Play extends Phaser.Scene {
     this.reset();
     this.hero.die();
     this.cameras.main.fade(1000);
-    this.cameras.main.on('camerafadeoutcomplete', (camera, effect) => {
+    this.cameras.main.once('camerafadeoutcomplete', () => {
       this.scene.restart();
     });
   }

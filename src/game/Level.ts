@@ -31,6 +31,7 @@ export class Level {
   }
 
   loadLevel(data) {
+    this.spiders = []; // avoid leaking spiders if a level is (re)loaded
     this.spawnBG();
     this.spawnDoor(data.door);
     this.spawnPlatforms(data.platforms);
@@ -158,12 +159,8 @@ export class Level {
 
   spawnEnemyWalls(platforms) {
     platforms.forEach((platform) => {
-      const left = this.spawnEnemyWall(platform.x, platform.y, 'left');
-      const right = this.spawnEnemyWall(
-        platform.x + platform.width,
-        platform.y,
-        'right'
-      );
+      this.spawnEnemyWall(platform.x, platform.y, 'left');
+      this.spawnEnemyWall(platform.x + platform.width, platform.y, 'right');
     });
   }
 
