@@ -1,7 +1,7 @@
 import { Boot } from './Boot';
 import { Play } from './Play';
 
-export var gameConfig = {
+export const gameConfig: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
   width: 960,
   height: 600,
@@ -10,7 +10,7 @@ export var gameConfig = {
   physics: {
     default: 'arcade',
     arcade: {
-      gravity: { y: 300 },
+      gravity: { x: 0, y: 300 },
       // debug: true,
     },
   },

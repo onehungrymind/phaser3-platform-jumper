@@ -6,23 +6,23 @@ import { Animations } from './Animations';
 const LEVEL_COUNT = 2;
 
 export class Play extends Phaser.Scene {
-  currentLevel: integer = 1;
-  level: Level;
-  hero: Hero;
+  currentLevel = 1;
+  level!: Level;
+  hero!: Hero;
   key: any;
   door: any;
   keyIcon: any;
   coinIcon: any;
-  spiders: Spider[];
+  spiders!: Spider[];
 
-  groups: { [key: string]: Phaser.Physics.Arcade.Group };
+  groups!: { [key: string]: Phaser.Physics.Arcade.Group };
 
-  scoreText: Phaser.GameObjects.BitmapText;
+  scoreText!: Phaser.GameObjects.BitmapText;
 
-  score: integer = 0;
-  hasKey: boolean = false;
+  score = 0;
+  hasKey = false;
 
-  animations: Animations;
+  animations!: Animations;
 
   constructor() {
     super('Play');
@@ -81,7 +81,7 @@ export class Play extends Phaser.Scene {
       this.hero,
       this.groups.coins,
       this.collectCoin,
-      null,
+      undefined,
       this
     );
 
@@ -89,17 +89,23 @@ export class Play extends Phaser.Scene {
       this.hero,
       this.groups.spiders,
       this.doBattle,
-      null,
+      undefined,
       this
     );
 
-    this.physics.add.overlap(this.hero, this.key, this.collectKey, null, this);
+    this.physics.add.overlap(
+      this.hero,
+      this.key,
+      this.collectKey,
+      undefined,
+      this
+    );
 
     this.physics.add.overlap(
       this.hero,
       this.door,
       this.exitThroughDoor,
-      (hero, door) => this.hasKey && hero.body.touching.down,
+      (hero: any) => this.hasKey && hero.body.touching.down,
       this
     );
   }
@@ -117,7 +123,7 @@ export class Play extends Phaser.Scene {
     return this.animations.getAnimations(key);
   }
 
-  doBattle(hero, spider) {
+  doBattle(hero: any, spider: any) {
     if (spider.body.touching.up && hero.body.touching.down) {
       this.sound.play('sfx:stomp');
       spider.die();
@@ -126,18 +132,18 @@ export class Play extends Phaser.Scene {
     }
   }
 
-  exitThroughDoor(hero, door) {
+  exitThroughDoor(_hero: any, _door: any) {
     this.sound.play('sfx:door');
     this.gotoNextLevel();
   }
 
-  collectKey(hero, key) {
+  collectKey(_hero: any, key: any) {
     key.destroy();
     this.sound.play('sfx:key');
     this.hasKey = true;
   }
 
-  collectCoin(hero, coin) {
+  collectCoin(_hero: any, coin: any) {
     coin.destroy();
     this.sound.play('sfx:coin');
     this.score += 1;

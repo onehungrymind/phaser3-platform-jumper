@@ -32,9 +32,10 @@ export class Spider extends Phaser.Physics.Arcade.Sprite {
   }
 
   live() {
-    if (this.body.touching.right || this.body.blocked.right) {
+    const body = this.body as Phaser.Physics.Arcade.Body;
+    if (body.touching.right || body.blocked.right) {
       this.direction = Directions.left;
-    } else if (this.body.touching.left || this.body.blocked.left) {
+    } else if (body.touching.left || body.blocked.left) {
       this.direction = Directions.right;
     }
     this.crawl(this.direction);

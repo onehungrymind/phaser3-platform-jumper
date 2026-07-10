@@ -1,7 +1,7 @@
 import { Play } from './Play';
 
 export class Hero extends Phaser.Physics.Arcade.Sprite {
-  keys: Phaser.Input.Keyboard.CursorKeys;
+  keys!: Phaser.Types.Input.Keyboard.CursorKeys;
   animations;
   dead = false;
 
@@ -15,7 +15,8 @@ export class Hero extends Phaser.Physics.Arcade.Sprite {
   update() {
     if (this.dead) return; // Hero is dead... do nothing
 
-    if (this.keys.up.isDown && this.body.touching.down) {
+    const body = this.body as Phaser.Physics.Arcade.Body;
+    if (this.keys.up.isDown && body.touching.down) {
       this.jump();
     } else if (this.keys.left.isDown) {
       this.runLeft();
@@ -25,7 +26,7 @@ export class Hero extends Phaser.Physics.Arcade.Sprite {
       this.halt();
     }
 
-    let animationName = this.getAnimationName();
+    const animationName = this.getAnimationName();
     if (this.anims.getName() !== animationName) {
       this.anims.play(animationName);
     }
@@ -57,19 +58,20 @@ export class Hero extends Phaser.Physics.Arcade.Sprite {
 
   getAnimationName() {
     let name = this.animations.stop; // default animation
+    const body = this.body as Phaser.Physics.Arcade.Body;
 
-    if (this.body.velocity.y > 0) {
+    if (body.velocity.y > 0) {
       name = this.animations.jump;
-    } else if (this.body.velocity.y <= 0 && !this.body.touching.down) {
+    } else if (body.velocity.y <= 0 && !body.touching.down) {
       name = this.animations.fall;
-    } else if (this.body.velocity.x !== 0 && this.body.touching.down) {
+    } else if (body.velocity.x !== 0 && body.touching.down) {
       name = this.animations.run;
     }
 
     return name;
   }
 
-  private initKeys(scene) {
-    this.keys = scene.input.keyboard.createCursorKeys();
+  private initKeys(scene: Play) {
+    this.keys = scene.input.keyboard!.createCursorKeys();
   }
 }

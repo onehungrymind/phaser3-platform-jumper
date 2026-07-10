@@ -5,6 +5,7 @@
 		"strict": true,
 		"noImplicitAny": false,
 		"noEmit": true,
+		"resolveJsonModule": true,
 		"allowJs": true,
 		"jsx": "preserve",
 		"importHelpers": true,
@@ -19,7 +20,7 @@
 		},
 		"typeRoots": [
 			"node_modules/@types",
-			"node_module/phaser/types"
+			"node_modules/phaser/types"
 		],
 		"types": [
 			"phaser"
