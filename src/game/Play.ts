@@ -1,17 +1,21 @@
 import Phaser from 'phaser';
 
-// The Play scene is the game itself. `create()` runs once when the scene starts;
-// `update()` runs every frame — that pair is the game loop.
+import { Level } from './Level';
+
+// The Play scene is the game itself.
 export class Play extends Phaser.Scene {
+  level!: Level;
+
   constructor() {
     super('Play');
   }
 
   create() {
-    console.log('Play.create()');
+    this.level = new Level(this);
+    this.level.loadLevel(this.cache.json.get('level:1'));
   }
 
   update() {
-    // Runs ~60 times per second. Nothing to do yet.
+    // Nothing to update yet.
   }
 }

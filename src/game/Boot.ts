@@ -1,13 +1,24 @@
 import Phaser from 'phaser';
 
-// The Boot scene is where we will load assets. For now it just hands off to Play.
+import level1 from '../data/level1.json';
+
+// The Boot scene loads every asset the game needs, then starts Play.
+// We add load calls here as we introduce each new feature.
 export class Boot extends Phaser.Scene {
   constructor() {
     super('Boot');
   }
 
   preload() {
-    // Assets get loaded here as we add features.
+    this.load.json('level:1', level1);
+
+    this.load.image('background', 'images/background.png');
+    this.load.image('ground', 'images/ground.png');
+    this.load.image('grass:8x1', 'images/grass_8x1.png');
+    this.load.image('grass:6x1', 'images/grass_6x1.png');
+    this.load.image('grass:4x1', 'images/grass_4x1.png');
+    this.load.image('grass:2x1', 'images/grass_2x1.png');
+    this.load.image('grass:1x1', 'images/grass_1x1.png');
   }
 
   create() {
