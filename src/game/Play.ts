@@ -21,10 +21,13 @@ export class Play extends Phaser.Scene {
 
   update() {
     this.hero.update();
+    this.level.spiders.forEach((spider) => spider.update());
   }
 
   initPhysics() {
     this.physics.add.collider(this.hero, this.level.platforms);
+    this.physics.add.collider(this.level.spidersGroup, this.level.platforms);
+    this.physics.add.collider(this.level.spidersGroup, this.level.enemyWalls);
 
     this.physics.add.overlap(
       this.hero,

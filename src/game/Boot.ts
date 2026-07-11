@@ -30,6 +30,12 @@ export class Boot extends Phaser.Scene {
       frameHeight: 22,
     });
 
+    this.load.image('invisible-wall', 'images/invisible_wall.png');
+    this.load.spritesheet('spider', 'images/spider.png', {
+      frameWidth: 42,
+      frameHeight: 32,
+    });
+
     this.load.audio('sfx:jump', 'audio/jump.wav');
   }
 

@@ -2,24 +2,57 @@ import Phaser from 'phaser';
 
 import { Hero } from './Hero';
 import { Play } from './Play';
+import { Spider } from './Spider';
 
 // The Level builds the world from level data (JSON): the background, the
-// platforms (now static physics bodies), and the hero.
+// platforms, the hero, coins, and enemies.
 export class Level {
   hero!: Hero;
   platforms!: Phaser.Physics.Arcade.StaticGroup;
   coins!: Phaser.Physics.Arcade.Group;
+  spiders: Spider[] = [];
+  spidersGroup!: Phaser.Physics.Arcade.Group;
+  enemyWalls!: Phaser.Physics.Arcade.Group;
 
   constructor(private scene: Play) {
     this.platforms = this.scene.physics.add.staticGroup();
     this.coins = this.scene.physics.add.group({ allowGravity: false });
+    this.spidersGroup = this.scene.physics.add.group();
+    this.enemyWalls = this.scene.physics.add.group({
+      allowGravity: false,
+      immovable: true,
+    });
   }
 
   loadLevel(data: any) {
     this.spawnBG();
     this.spawnPlatforms(data.platforms);
+    this.spawnEnemyWalls(data.platforms);
     this.spawnHero(data.hero);
     this.spawnCoins(data.coins);
+    this.spawnSpiders(data.spiders);
+  }
+
+  spawnSpiders(spiders: any[]) {
+    this.spiders = [];
+    spiders.forEach((spider) => {
+      const sprite = new Spider(this.scene, spider.x, spider.y);
+      this.spiders.push(sprite);
+      this.spidersGroup.add(sprite, true);
+    });
+  }
+
+  spawnEnemyWalls(platforms: any[]) {
+    platforms.forEach((platform) => {
+      this.spawnEnemyWall(platform.x, platform.y, 'left');
+      this.spawnEnemyWall(platform.x + platform.width, platform.y, 'right');
+    });
+  }
+
+  spawnEnemyWall(x: number, y: number, side: string) {
+    const wall = this.enemyWalls.create(x, y, 'invisible-wall');
+    wall.setOrigin(side === 'left' ? 1 : 0, 1);
+    wall.visible = false;
   }
 
   spawnCoins(coins: any[]) {
