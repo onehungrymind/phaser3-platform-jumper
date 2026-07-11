@@ -14,7 +14,11 @@ export class Hero extends Phaser.Physics.Arcade.Sprite {
   }
 
   update() {
-    if (this.keys.left.isDown) {
+    const body = this.body as Phaser.Physics.Arcade.Body;
+
+    if (this.keys.up.isDown && body.touching.down) {
+      this.jump();
+    } else if (this.keys.left.isDown) {
       this.runLeft();
     } else if (this.keys.right.isDown) {
       this.runRight();
@@ -35,5 +39,10 @@ export class Hero extends Phaser.Physics.Arcade.Sprite {
 
   halt() {
     this.setVelocityX(0);
+  }
+
+  jump() {
+    this.setVelocityY(-600);
+    this.scene.sound.play('sfx:jump');
   }
 }
