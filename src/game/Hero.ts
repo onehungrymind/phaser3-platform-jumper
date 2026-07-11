@@ -2,9 +2,9 @@ import Phaser from 'phaser';
 
 import { Play } from './Play';
 
-// Our main character. It reads the arrow keys and moves left/right.
-// (Movement is position-based for now — we switch to physics velocity next step.)
-export class Hero extends Phaser.GameObjects.Sprite {
+// Our main character — now a physics body, so gravity pulls it down and it can
+// land on platforms. Movement is via velocity instead of moving x directly.
+export class Hero extends Phaser.Physics.Arcade.Sprite {
   keys!: Phaser.Types.Input.Keyboard.CursorKeys;
 
   constructor(scene: Play, x: number, y: number) {
@@ -18,16 +18,22 @@ export class Hero extends Phaser.GameObjects.Sprite {
       this.runLeft();
     } else if (this.keys.right.isDown) {
       this.runRight();
+    } else {
+      this.halt();
     }
   }
 
   runRight() {
-    this.x += 4;
+    this.setVelocityX(200);
     this.flipX = false;
   }
 
   runLeft() {
-    this.x -= 4;
+    this.setVelocityX(-200);
     this.flipX = true;
+  }
+
+  halt() {
+    this.setVelocityX(0);
   }
 }

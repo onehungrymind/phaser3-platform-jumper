@@ -9,5 +9,11 @@ export const gameConfig: Phaser.Types.Core.GameConfig = {
   width: 960,
   height: 600,
   backgroundColor: 0x000000,
+  physics: {
+    default: 'arcade',
+    arcade: {
+      gravity: { x: 0, y: 1200 },
+    },
+  },
   scene: [Boot, Play],
 };

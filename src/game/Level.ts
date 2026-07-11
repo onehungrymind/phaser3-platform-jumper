@@ -4,11 +4,14 @@ import { Hero } from './Hero';
 import { Play } from './Play';
 
 // The Level builds the world from level data (JSON): the background, the
-// platforms the player stands on, and the hero.
+// platforms (now static physics bodies), and the hero.
 export class Level {
   hero!: Hero;
+  platforms!: Phaser.Physics.Arcade.StaticGroup;
 
-  constructor(private scene: Play) {}
+  constructor(private scene: Play) {
+    this.platforms = this.scene.physics.add.staticGroup();
+  }
 
   loadLevel(data: any) {
     this.spawnBG();
@@ -18,7 +21,12 @@ export class Level {
 
   spawnHero(hero: any) {
     this.hero = new Hero(this.scene, hero.x, hero.y);
+    this.scene.physics.add.existing(this.hero);
     this.scene.add.existing(this.hero);
+
+    // Now that the hero has a physics body...
+    this.hero.setBounce(0.3);
+    this.hero.setCollideWorldBounds(true);
   }
 
   spawnBG() {
@@ -34,6 +42,7 @@ export class Level {
         platform.image
       );
       sprite.setOrigin(0, 0);
+      this.platforms.add(sprite);
     });
   }
 }

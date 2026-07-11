@@ -16,9 +16,14 @@ export class Play extends Phaser.Scene {
     this.level = new Level(this);
     this.level.loadLevel(this.cache.json.get('level:1'));
     this.hero = this.level.hero;
+    this.initPhysics();
   }
 
   update() {
     this.hero.update();
+  }
+
+  initPhysics() {
+    this.physics.add.collider(this.hero, this.level.platforms);
   }
 }
