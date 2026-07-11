@@ -47,9 +47,34 @@ export class Play extends Phaser.Scene {
       undefined,
       this
     );
+
+    this.physics.add.overlap(
+      this.hero,
+      this.level.spidersGroup,
+      this.doBattle,
+      undefined,
+      this
+    );
   }
 
   collectCoin(_hero: any, coin: any) {
     coin.destroy();
+  }
+
+  doBattle(hero: any, spider: any) {
+    if (spider.body.touching.up && hero.body.touching.down) {
+      this.sound.play('sfx:stomp');
+      spider.die();
+    } else {
+      this.gameOver();
+    }
+  }
+
+  gameOver() {
+    this.hero.die();
+    this.cameras.main.fade(1000);
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      this.scene.restart();
+    });
   }
 }

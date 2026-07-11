@@ -12,6 +12,7 @@ const enum Directions {
 // An enemy that crawls back and forth, reversing when it hits a wall.
 export class Spider extends Phaser.Physics.Arcade.Sprite {
   direction = Directions.right;
+  dead = false;
   animations;
 
   constructor(scene: Play, x: number, y: number) {
@@ -21,6 +22,18 @@ export class Spider extends Phaser.Physics.Arcade.Sprite {
   }
 
   update() {
+    if (!this.dead) {
+      this.live();
+    }
+  }
+
+  die() {
+    this.dead = true;
+    this.disableBody();
+    this.anims.play(this.animations.dying, true);
+  }
+
+  live() {
     const body = this.body as Phaser.Physics.Arcade.Body;
     if (body.touching.right || body.blocked.right) {
       this.direction = Directions.left;

@@ -7,6 +7,7 @@ import { Play } from './Play';
 export class Hero extends Phaser.Physics.Arcade.Sprite {
   keys!: Phaser.Types.Input.Keyboard.CursorKeys;
   animations;
+  dead = false;
 
   constructor(scene: Play, x: number, y: number) {
     super(scene, x, y, 'hero');
@@ -16,6 +17,8 @@ export class Hero extends Phaser.Physics.Arcade.Sprite {
   }
 
   update() {
+    if (this.dead) return; // Hero is dead... do nothing
+
     const body = this.body as Phaser.Physics.Arcade.Body;
 
     if (this.keys.up.isDown && body.touching.down) {
@@ -66,5 +69,13 @@ export class Hero extends Phaser.Physics.Arcade.Sprite {
   jump() {
     this.setVelocityY(-600);
     this.scene.sound.play('sfx:jump');
+  }
+
+  die() {
+    this.dead = true;
+    this.anims.play('dyingHero', true);
+    // Switch off physics so the dead hero cannot collect coins or
+    // fight spiders while the camera fades out.
+    this.disableBody();
   }
 }

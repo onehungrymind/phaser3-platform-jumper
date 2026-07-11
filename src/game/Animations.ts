@@ -6,12 +6,14 @@ export class Animations {
   map = {
     spider: {
       crawl: 'crawl',
+      dying: 'dyingSpider',
     },
     hero: {
       stop: 'stop',
       run: 'run',
       jump: 'jump',
       fall: 'fall',
+      dying: 'dyingHero',
     },
     elements: {
       rotate: 'rotate',
@@ -37,6 +39,16 @@ export class Animations {
     });
 
     scene.anims.create({
+      key: 'dyingSpider',
+      frames: scene.anims.generateFrameNumbers('spider', {
+        frames: [0, 4, 0, 4, 0, 4, 3, 3, 3, 3, 3, 3],
+      }),
+      frameRate: 12,
+      repeat: 0,
+      hideOnComplete: true,
+    });
+
+    scene.anims.create({
       key: 'stop',
       frames: [{ key: 'hero', frame: 0 }],
     });
@@ -56,6 +68,13 @@ export class Animations {
     scene.anims.create({
       key: 'fall',
       frames: [{ key: 'hero', frame: 4 }],
+    });
+
+    scene.anims.create({
+      key: 'dyingHero',
+      frames: scene.anims.generateFrameNumbers('hero', { start: 5, end: 6 }),
+      frameRate: 12,
+      repeat: 4,
     });
 
     scene.anims.create({
