@@ -10,6 +10,10 @@ export class Play extends Phaser.Scene {
   hero!: Hero;
   animations!: Animations;
 
+  coinIcon: any;
+  scoreText!: Phaser.GameObjects.BitmapText;
+  score = 0;
+
   constructor() {
     super('Play');
   }
@@ -19,7 +23,18 @@ export class Play extends Phaser.Scene {
     this.level = new Level(this);
     this.level.loadLevel(this.cache.json.get('level:1'));
     this.hero = this.level.hero;
+    this.coinIcon = this.level.coinIcon;
     this.initPhysics();
+    this.initScore();
+  }
+
+  initScore() {
+    this.scoreText = this.add.bitmapText(
+      this.coinIcon.x + this.coinIcon.width + 5,
+      15,
+      'font:numbers',
+      `X${this.score}`
+    );
   }
 
   initAnimations() {
@@ -59,6 +74,9 @@ export class Play extends Phaser.Scene {
 
   collectCoin(_hero: any, coin: any) {
     coin.destroy();
+    this.sound.play('sfx:coin');
+    this.score += 1;
+    this.scoreText.text = `X${this.score}`;
   }
 
   doBattle(hero: any, spider: any) {

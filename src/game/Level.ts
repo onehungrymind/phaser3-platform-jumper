@@ -13,6 +13,7 @@ export class Level {
   spiders: Spider[] = [];
   spidersGroup!: Phaser.Physics.Arcade.Group;
   enemyWalls!: Phaser.Physics.Arcade.Group;
+  coinIcon: any;
   animations: any;
 
   constructor(private scene: Play) {
@@ -33,6 +34,38 @@ export class Level {
     this.spawnHero(data.hero);
     this.spawnCoins(data.coins);
     this.spawnSpiders(data.spiders);
+    this.spawnHUD();
+  }
+
+  spawnHUD() {
+    this.spawnCoinIcon();
+    this.spawnScoreText();
+  }
+
+  spawnCoinIcon() {
+    this.coinIcon = this.scene.add.image(0, 0, 'icon:coin');
+    this.coinIcon.setOrigin(0, 0);
+    this.coinIcon.setPosition(5, 10);
+  }
+
+  spawnScoreText() {
+    const config = {
+      image: 'font:numbers',
+      width: 20,
+      height: 26,
+      chars: '0123456789X ',
+      'offset.x': 0,
+      'offset.y': 0,
+      charsPerRow: 6,
+      'spacing.x': 0,
+      'spacing.y': 0,
+      lineSpacing: 1,
+    };
+
+    this.scene.cache.bitmapFont.add(
+      'font:numbers',
+      Phaser.GameObjects.RetroFont.Parse(this.scene, config)
+    );
   }
 
   spawnSpiders(spiders: any[]) {

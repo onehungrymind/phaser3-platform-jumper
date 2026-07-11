@@ -12,6 +12,8 @@ export class Boot extends Phaser.Scene {
   preload() {
     this.load.json('level:1', level1);
 
+    this.load.image('font:numbers', 'images/numbers.png');
+    this.load.image('icon:coin', 'images/coin_icon.png');
     this.load.image('background', 'images/background.png');
     this.load.image('ground', 'images/ground.png');
     this.load.image('grass:8x1', 'images/grass_8x1.png');
@@ -37,6 +39,7 @@ export class Boot extends Phaser.Scene {
     });
 
     this.load.audio('sfx:jump', 'audio/jump.wav');
+    this.load.audio('sfx:coin', 'audio/coin.wav');
     this.load.audio('sfx:stomp', 'audio/stomp.wav');
   }
 
