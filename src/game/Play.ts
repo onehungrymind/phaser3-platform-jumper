@@ -36,6 +36,19 @@ export class Play extends Phaser.Scene {
     this.door = this.level.door;
     this.initPhysics();
     this.initScore();
+
+    this.initMusic();
+
+    // Flash the screen white as each level (or retry) begins.
+    this.cameras.main.flash();
+  }
+
+  initMusic() {
+    // Start the music once and loop it. The sound manager outlives the scene,
+    // so a restart or a new level must not start a second copy.
+    if (!this.sound.get('bgm')) {
+      this.sound.play('bgm', { loop: true, volume: 0.5 });
+    }
   }
 
   initScore() {

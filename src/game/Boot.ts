@@ -36,6 +36,10 @@ export class Boot extends Phaser.Scene {
 
     this.load.image('invisible-wall', 'images/invisible_wall.png');
     this.load.image('key', 'images/key.png');
+    this.load.spritesheet('decoration', 'images/decor.png', {
+      frameWidth: 42,
+      frameHeight: 42,
+    });
     this.load.spritesheet('spider', 'images/spider.png', {
       frameWidth: 42,
       frameHeight: 32,
@@ -54,6 +58,8 @@ export class Boot extends Phaser.Scene {
     this.load.audio('sfx:key', 'audio/key.wav');
     this.load.audio('sfx:stomp', 'audio/stomp.wav');
     this.load.audio('sfx:door', 'audio/door.wav');
+    // Background music: the browser picks whichever format it supports.
+    this.load.audio('bgm', ['audio/bgm.mp3', 'audio/bgm.ogg']);
   }
 
   create() {

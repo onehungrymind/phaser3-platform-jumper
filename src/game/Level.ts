@@ -32,6 +32,7 @@ export class Level {
 
   loadLevel(data: any) {
     this.spawnBG();
+    this.spawnDecorations(data.decoration);
     this.spawnDoor(data.door);
     this.spawnPlatforms(data.platforms);
     this.spawnEnemyWalls(data.platforms);
@@ -53,6 +54,18 @@ export class Level {
     this.key = this.scene.physics.add.sprite(key.x, key.y, 'key');
     this.key.setOrigin(0.5, 0.5);
     this.key.body.allowGravity = false;
+
+    // Bob the key gently up and down so it catches the player's eye.
+    this.key.y -= 3;
+    this.scene.tweens.add({
+      targets: this.key,
+      y: this.key.y + 6,
+      duration: 500,
+      yoyo: true,
+      loop: -1,
+      ease: 'Sine.easeInOut',
+      delay: 1000,
+    });
   }
 
   spawnHUD() {
@@ -132,6 +145,20 @@ export class Level {
     // Now that the hero has a physics body...
     this.hero.setBounce(0.3);
     this.hero.setCollideWorldBounds(true);
+  }
+
+  spawnDecorations(decorations: any[]) {
+    // Grass, flowers and signs: pure scenery, no physics. Each entry picks a
+    // frame from the decoration spritesheet.
+    decorations.forEach((decoration) => {
+      const sprite = this.scene.add.image(
+        decoration.x,
+        decoration.y,
+        'decoration',
+        decoration.frame
+      );
+      sprite.setOrigin(0, 0);
+    });
   }
 
   spawnBG() {
