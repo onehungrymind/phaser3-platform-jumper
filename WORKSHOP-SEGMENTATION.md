@@ -1,5 +1,11 @@
 # v4 Workshop Segmentation Strategy
 
+> ✅ **Built (2026-07-10).** The `v4-workshop` branch exists with all 16 tags
+> `step-00-start` … `step-15-finishing-touches`, pushed to `origin`. Each step was
+> typechecked at authoring and spot-checked from clean checkouts; `step-15` is
+> byte-identical to `v4` (`git diff v4 v4-workshop` is empty). Forward
+> reconstruction (approach A) was used; tag prefix chosen: `step-`.
+
 How to reproduce the 16-step workshop progression on the **Phaser 4** line using
 **tags instead of branches**. Focus is `v4`; `v3-revival` is intentionally *not*
 segmented (it will be retired once v4 replaces the old workshop).
