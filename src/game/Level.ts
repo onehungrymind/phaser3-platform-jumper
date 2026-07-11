@@ -1,15 +1,24 @@
 import Phaser from 'phaser';
 
+import { Hero } from './Hero';
 import { Play } from './Play';
 
-// The Level builds the world from level data (JSON). Right now that means the
-// background image and the platforms the player will stand on.
+// The Level builds the world from level data (JSON): the background, the
+// platforms the player stands on, and the hero.
 export class Level {
+  hero!: Hero;
+
   constructor(private scene: Play) {}
 
   loadLevel(data: any) {
     this.spawnBG();
     this.spawnPlatforms(data.platforms);
+    this.spawnHero(data.hero);
+  }
+
+  spawnHero(hero: any) {
+    this.hero = new Hero(this.scene, hero.x, hero.y);
+    this.scene.add.existing(this.hero);
   }
 
   spawnBG() {
