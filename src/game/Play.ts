@@ -11,8 +11,12 @@ export class Play extends Phaser.Scene {
   animations!: Animations;
 
   coinIcon: any;
+  keyIcon: any;
+  key: any;
+  door: any;
   scoreText!: Phaser.GameObjects.BitmapText;
   score = 0;
+  hasKey = false;
 
   constructor() {
     super('Play');
@@ -24,6 +28,9 @@ export class Play extends Phaser.Scene {
     this.level.loadLevel(this.cache.json.get('level:1'));
     this.hero = this.level.hero;
     this.coinIcon = this.level.coinIcon;
+    this.keyIcon = this.level.keyIcon;
+    this.key = this.level.key;
+    this.door = this.level.door;
     this.initPhysics();
     this.initScore();
   }
@@ -48,6 +55,9 @@ export class Play extends Phaser.Scene {
   update() {
     this.hero.update();
     this.level.spiders.forEach((spider) => spider.update());
+
+    const frame = this.hasKey ? 1 : 0;
+    this.keyIcon.setFrame(frame);
   }
 
   initPhysics() {
@@ -70,6 +80,27 @@ export class Play extends Phaser.Scene {
       undefined,
       this
     );
+
+    this.physics.add.overlap(this.hero, this.key, this.collectKey, undefined, this);
+
+    this.physics.add.overlap(
+      this.hero,
+      this.door,
+      this.exitThroughDoor,
+      (hero: any) => this.hasKey && hero.body.touching.down,
+      this
+    );
+  }
+
+  collectKey(_hero: any, key: any) {
+    key.destroy();
+    this.sound.play('sfx:key');
+    this.hasKey = true;
+  }
+
+  exitThroughDoor() {
+    this.sound.play('sfx:door');
+    this.scene.restart();
   }
 
   collectCoin(_hero: any, coin: any) {

@@ -33,14 +33,25 @@ export class Boot extends Phaser.Scene {
     });
 
     this.load.image('invisible-wall', 'images/invisible_wall.png');
+    this.load.image('key', 'images/key.png');
     this.load.spritesheet('spider', 'images/spider.png', {
       frameWidth: 42,
       frameHeight: 32,
     });
+    this.load.spritesheet('door', 'images/door.png', {
+      frameWidth: 42,
+      frameHeight: 66,
+    });
+    this.load.spritesheet('icon:key', 'images/key_icon.png', {
+      frameWidth: 34,
+      frameHeight: 30,
+    });
 
     this.load.audio('sfx:jump', 'audio/jump.wav');
     this.load.audio('sfx:coin', 'audio/coin.wav');
+    this.load.audio('sfx:key', 'audio/key.wav');
     this.load.audio('sfx:stomp', 'audio/stomp.wav');
+    this.load.audio('sfx:door', 'audio/door.wav');
   }
 
   create() {

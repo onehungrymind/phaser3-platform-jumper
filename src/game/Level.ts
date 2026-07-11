@@ -14,6 +14,9 @@ export class Level {
   spidersGroup!: Phaser.Physics.Arcade.Group;
   enemyWalls!: Phaser.Physics.Arcade.Group;
   coinIcon: any;
+  keyIcon: any;
+  key: any;
+  door: any;
   animations: any;
 
   constructor(private scene: Play) {
@@ -29,23 +32,45 @@ export class Level {
 
   loadLevel(data: any) {
     this.spawnBG();
+    this.spawnDoor(data.door);
     this.spawnPlatforms(data.platforms);
     this.spawnEnemyWalls(data.platforms);
     this.spawnHero(data.hero);
     this.spawnCoins(data.coins);
     this.spawnSpiders(data.spiders);
+    this.spawnKey(data.key);
     this.spawnHUD();
   }
 
+  spawnDoor(door: any) {
+    this.door = this.scene.physics.add.sprite(door.x, door.y, 'door');
+    this.door.setOrigin(0.5, 1);
+    this.door.body.allowGravity = false;
+    this.door.body.immovable = true;
+  }
+
+  spawnKey(key: any) {
+    this.key = this.scene.physics.add.sprite(key.x, key.y, 'key');
+    this.key.setOrigin(0.5, 0.5);
+    this.key.body.allowGravity = false;
+  }
+
   spawnHUD() {
+    this.spawnKeyIcon();
     this.spawnCoinIcon();
     this.spawnScoreText();
+  }
+
+  spawnKeyIcon() {
+    this.keyIcon = this.scene.add.image(0, 0, 'icon:key');
+    this.keyIcon.setOrigin(0, 0);
+    this.keyIcon.setPosition(5, 15);
   }
 
   spawnCoinIcon() {
     this.coinIcon = this.scene.add.image(0, 0, 'icon:coin');
     this.coinIcon.setOrigin(0, 0);
-    this.coinIcon.setPosition(5, 10);
+    this.coinIcon.setPosition(this.keyIcon.x + this.keyIcon.width + 10, 10);
   }
 
   spawnScoreText() {
