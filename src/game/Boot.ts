@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 
 import level1 from '../data/level1.json';
+import level2 from '../data/level2.json';
 
 // The Boot scene loads every asset the game needs, then starts Play.
 // We add load calls here as we introduce each new feature.
@@ -11,6 +12,7 @@ export class Boot extends Phaser.Scene {
 
   preload() {
     this.load.json('level:1', level1);
+    this.load.json('level:2', level2);
 
     this.load.image('font:numbers', 'images/numbers.png');
     this.load.image('icon:coin', 'images/coin_icon.png');

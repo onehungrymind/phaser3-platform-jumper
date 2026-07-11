@@ -4,8 +4,11 @@ import { Animations } from './Animations';
 import { Hero } from './Hero';
 import { Level } from './Level';
 
+const LEVEL_COUNT = 2;
+
 // The Play scene is the game itself.
 export class Play extends Phaser.Scene {
+  currentLevel = 1;
   level!: Level;
   hero!: Hero;
   animations!: Animations;
@@ -25,7 +28,7 @@ export class Play extends Phaser.Scene {
   create() {
     this.initAnimations();
     this.level = new Level(this);
-    this.level.loadLevel(this.cache.json.get('level:1'));
+    this.gotoLevel(this.currentLevel);
     this.hero = this.level.hero;
     this.coinIcon = this.level.coinIcon;
     this.keyIcon = this.level.keyIcon;
@@ -100,7 +103,29 @@ export class Play extends Phaser.Scene {
 
   exitThroughDoor() {
     this.sound.play('sfx:door');
-    this.scene.restart();
+    this.gotoNextLevel();
+  }
+
+  reset() {
+    this.score = 0;
+    this.hasKey = false;
+  }
+
+  gotoNextLevel() {
+    this.reset();
+    this.currentLevel =
+      this.currentLevel < LEVEL_COUNT ? this.currentLevel + 1 : 1;
+
+    // Restart the scene once the fade completes; create() re-reads currentLevel
+    // and rebuilds a fresh Level. once() so the listener does not accumulate.
+    this.cameras.main.fade(1000);
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      this.scene.restart();
+    });
+  }
+
+  gotoLevel(level: number) {
+    this.level.loadLevel(this.cache.json.get(`level:${level}`));
   }
 
   collectCoin(_hero: any, coin: any) {
@@ -120,6 +145,7 @@ export class Play extends Phaser.Scene {
   }
 
   gameOver() {
+    this.reset();
     this.hero.die();
     this.cameras.main.fade(1000);
     this.cameras.main.once('camerafadeoutcomplete', () => {
