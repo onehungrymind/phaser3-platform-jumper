@@ -6,9 +6,11 @@ import { Play } from './Play';
 // land on platforms. Movement is via velocity instead of moving x directly.
 export class Hero extends Phaser.Physics.Arcade.Sprite {
   keys!: Phaser.Types.Input.Keyboard.CursorKeys;
+  animations;
 
   constructor(scene: Play, x: number, y: number) {
     super(scene, x, y, 'hero');
+    this.animations = scene.getAnimations('hero');
     this.setOrigin(0.5, 0.5);
     this.keys = scene.input.keyboard!.createCursorKeys();
   }
@@ -25,6 +27,26 @@ export class Hero extends Phaser.Physics.Arcade.Sprite {
     } else {
       this.halt();
     }
+
+    const animationName = this.getAnimationName();
+    if (this.anims.getName() !== animationName) {
+      this.anims.play(animationName);
+    }
+  }
+
+  getAnimationName() {
+    let name = this.animations.stop; // default animation
+    const body = this.body as Phaser.Physics.Arcade.Body;
+
+    if (body.velocity.y > 0) {
+      name = this.animations.jump;
+    } else if (body.velocity.y <= 0 && !body.touching.down) {
+      name = this.animations.fall;
+    } else if (body.velocity.x !== 0 && body.touching.down) {
+      name = this.animations.run;
+    }
+
+    return name;
   }
 
   runRight() {

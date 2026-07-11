@@ -13,8 +13,10 @@ export class Level {
   spiders: Spider[] = [];
   spidersGroup!: Phaser.Physics.Arcade.Group;
   enemyWalls!: Phaser.Physics.Arcade.Group;
+  animations: any;
 
   constructor(private scene: Play) {
+    this.animations = this.scene.getAnimations('elements');
     this.platforms = this.scene.physics.add.staticGroup();
     this.coins = this.scene.physics.add.group({ allowGravity: false });
     this.spidersGroup = this.scene.physics.add.group();
@@ -59,6 +61,7 @@ export class Level {
     coins.forEach((coin) => {
       const sprite = this.scene.add.sprite(coin.x, coin.y, 'coin');
       sprite.setOrigin(0.5, 0.5);
+      sprite.anims.play(this.animations.rotate, true);
       this.coins.add(sprite, true);
     });
   }

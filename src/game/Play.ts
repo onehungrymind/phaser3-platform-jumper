@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 
+import { Animations } from './Animations';
 import { Hero } from './Hero';
 import { Level } from './Level';
 
@@ -7,16 +8,26 @@ import { Level } from './Level';
 export class Play extends Phaser.Scene {
   level!: Level;
   hero!: Hero;
+  animations!: Animations;
 
   constructor() {
     super('Play');
   }
 
   create() {
+    this.initAnimations();
     this.level = new Level(this);
     this.level.loadLevel(this.cache.json.get('level:1'));
     this.hero = this.level.hero;
     this.initPhysics();
+  }
+
+  initAnimations() {
+    this.animations = new Animations(this);
+  }
+
+  getAnimations(key: string) {
+    return this.animations.getAnimations(key);
   }
 
   update() {
