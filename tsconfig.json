@@ -1,0 +1,30 @@
+{
+	"compilerOptions": {
+		"target": "esnext",
+		"module": "esnext",
+		"strict": true,
+		"noImplicitAny": false,
+		"noEmit": true,
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
+		"allowJs": true,
+		"jsx": "preserve",
+		"importHelpers": true,
+		"moduleResolution": "bundler",
+		"experimentalDecorators": true,
+		"esModuleInterop": true,
+		"allowSyntheticDefaultImports": true,
+		"sourceMap": true,
+		"paths": {
+		  "~/*": ["./src/*"]
+		},
+		"typeRoots": [
+			"node_modules/@types",
+			"node_modules/phaser/types"
+		],
+		"types": [
+			"phaser"
+		]
+	  },
+	  "include": ["src/**/*"]
+}
