@@ -8,15 +8,26 @@ import { Play } from './Play';
 export class Level {
   hero!: Hero;
   platforms!: Phaser.Physics.Arcade.StaticGroup;
+  coins!: Phaser.Physics.Arcade.Group;
 
   constructor(private scene: Play) {
     this.platforms = this.scene.physics.add.staticGroup();
+    this.coins = this.scene.physics.add.group({ allowGravity: false });
   }
 
   loadLevel(data: any) {
     this.spawnBG();
     this.spawnPlatforms(data.platforms);
     this.spawnHero(data.hero);
+    this.spawnCoins(data.coins);
+  }
+
+  spawnCoins(coins: any[]) {
+    coins.forEach((coin) => {
+      const sprite = this.scene.add.sprite(coin.x, coin.y, 'coin');
+      sprite.setOrigin(0.5, 0.5);
+      this.coins.add(sprite, true);
+    });
   }
 
   spawnHero(hero: any) {

@@ -25,5 +25,17 @@ export class Play extends Phaser.Scene {
 
   initPhysics() {
     this.physics.add.collider(this.hero, this.level.platforms);
+
+    this.physics.add.overlap(
+      this.hero,
+      this.level.coins,
+      this.collectCoin,
+      undefined,
+      this
+    );
+  }
+
+  collectCoin(_hero: any, coin: any) {
+    coin.destroy();
   }
 }
