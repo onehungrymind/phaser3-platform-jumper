@@ -53,12 +53,12 @@ export class Hero extends Phaser.Physics.Arcade.Sprite {
   }
 
   runRight() {
-    this.setVelocityX(160);
+    this.setVelocityX(200);
     this.flipX = false;
   }
 
   runLeft() {
-    this.setVelocityX(-160);
+    this.setVelocityX(-200);
     this.flipX = true;
   }
 
@@ -67,7 +67,7 @@ export class Hero extends Phaser.Physics.Arcade.Sprite {
   }
 
   jump() {
-    this.setVelocityY(-330);
+    this.setVelocityY(-600);
     this.scene.sound.play('sfx:jump');
   }
 
