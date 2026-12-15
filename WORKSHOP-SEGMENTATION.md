@@ -12,6 +12,10 @@
 > build. All 16 steps pass typecheck, lint and build. Tags were force-pushed, so
 > an old clone needs `git fetch --tags --force`. The only expected difference
 > between `v4` and `v4-workshop` is this docs file.
+>
+> **Fix baked in (2026-12-14):** `step-11-dying` onward now has `Hero.die()` call
+> `disableBody()`, so a dead hero can no longer collect coins or stomp spiders
+> during the death fade. Steps 00-10 are unchanged.
 
 How to reproduce the 16-step workshop progression on the **Phaser 4** line using
 **tags instead of branches**. Focus is `v4`; `v3-revival` is intentionally *not*
