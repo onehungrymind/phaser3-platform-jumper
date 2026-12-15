@@ -26,6 +26,9 @@
 > step-15-finishing-touches` is 48 added lines instead of ~380 lines of style churn.
 > Music and decorations were restored from the original `15-finishing-touches`
 > branch; `v4` had loaded the assets but never used them.
+>
+> **Jump tuning (2026-12-14):** gravity 300 -> 1200, jump 330 -> 600, run speed
+> 160 -> 200, baked in from `step-06-physics` / `step-07-jumping` onward.
 
 How to reproduce the 16-step workshop progression on the **Phaser 4** line using
 **tags instead of branches**. Focus is `v4`; `v3-revival` is intentionally *not*
