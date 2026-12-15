@@ -5,6 +5,13 @@
 > typechecked at authoring and spot-checked from clean checkouts; `step-15` is
 > byte-identical to `v4` (`git diff v4 v4-workshop` is empty). Forward
 > reconstruction (approach A) was used; tag prefix chosen: `step-`.
+>
+> **Rebuilt (2026-12-14)** on Phaser 4.3.0 / Vite 8.4 / ESLint 10 / TypeScript 6.0.
+> Every step got the same `package.json`, `package-lock.json` and `tsconfig.json`
+> as `v4`; no source changed, and each step-to-step diff is identical to the July
+> build. All 16 steps pass typecheck, lint and build. Tags were force-pushed, so
+> an old clone needs `git fetch --tags --force`. The only expected difference
+> between `v4` and `v4-workshop` is this docs file.
 
 How to reproduce the 16-step workshop progression on the **Phaser 4** line using
 **tags instead of branches**. Focus is `v4`; `v3-revival` is intentionally *not*
