@@ -16,6 +16,9 @@
 > **Fix baked in (2026-12-14):** `step-11-dying` onward now has `Hero.die()` call
 > `disableBody()`, so a dead hero can no longer collect coins or stomp spiders
 > during the death fade. Steps 00-10 are unchanged.
+>
+> **Line endings (2026-12-14):** `Config.ts`, `Hero.ts`, `Level.ts`, `Play.ts` were
+> CRLF on `v4` and `step-15` only; now LF everywhere. Only `step-15` was rebuilt.
 
 How to reproduce the 16-step workshop progression on the **Phaser 4** line using
 **tags instead of branches**. Focus is `v4`; `v3-revival` is intentionally *not*
