@@ -1,37 +1,38 @@
+import Phaser from 'phaser';
+
 import { Hero } from './Hero';
 import { Play } from './Play';
 import { Spider } from './Spider';
 
+// The Level builds the world from level data (JSON): the background, the
+// platforms, the hero, coins, and enemies.
 export class Level {
   hero!: Hero;
-  keyIcon: any;
+  platforms!: Phaser.Physics.Arcade.StaticGroup;
+  coins!: Phaser.Physics.Arcade.Group;
+  spiders: Spider[] = [];
+  spidersGroup!: Phaser.Physics.Arcade.Group;
+  enemyWalls!: Phaser.Physics.Arcade.Group;
   coinIcon: any;
+  keyIcon: any;
   key: any;
   door: any;
   animations: any;
-  spiders: Spider[] = [];
-
-  platforms: Phaser.Physics.Arcade.StaticGroup;
-  groups: { [key: string]: Phaser.Physics.Arcade.Group };
 
   constructor(private scene: Play) {
     this.animations = this.scene.getAnimations('elements');
     this.platforms = this.scene.physics.add.staticGroup();
-    this.groups = {
-      bgDecoration: this.scene.physics.add.group(),
-      hud: this.scene.physics.add.group({ allowGravity: false }),
-      coins: this.scene.physics.add.group({ allowGravity: false }),
-      players: this.scene.physics.add.group(),
-      spiders: this.scene.physics.add.group(),
-      enemyWalls: this.scene.physics.add.group({
-        allowGravity: false,
-        immovable: true,
-      }),
-    };
+    this.coins = this.scene.physics.add.group({ allowGravity: false });
+    this.spidersGroup = this.scene.physics.add.group();
+    this.enemyWalls = this.scene.physics.add.group({
+      allowGravity: false,
+      immovable: true,
+    });
   }
 
-  loadLevel(data) {
+  loadLevel(data: any) {
     this.spawnBG();
+    this.spawnDecorations(data.decoration);
     this.spawnDoor(data.door);
     this.spawnPlatforms(data.platforms);
     this.spawnEnemyWalls(data.platforms);
@@ -42,19 +43,20 @@ export class Level {
     this.spawnHUD();
   }
 
-  spawnDoor(door) {
-    this.door = this.groups.bgDecoration.create(door.x, door.y, 'door');
+  spawnDoor(door: any) {
+    this.door = this.scene.physics.add.sprite(door.x, door.y, 'door');
     this.door.setOrigin(0.5, 1);
     this.door.body.allowGravity = false;
-    this.addPhysics(this.door);
+    this.door.body.immovable = true;
   }
 
-  spawnKey(key) {
-    this.key = this.groups.bgDecoration.create(key.x, key.y, 'key');
+  spawnKey(key: any) {
+    this.key = this.scene.physics.add.sprite(key.x, key.y, 'key');
     this.key.setOrigin(0.5, 0.5);
     this.key.body.allowGravity = false;
-    this.key.y -= 3;
 
+    // Bob the key gently up and down so it catches the player's eye.
+    this.key.y -= 3;
     this.scene.tweens.add({
       targets: this.key,
       y: this.key.y + 6,
@@ -64,8 +66,6 @@ export class Level {
       ease: 'Sine.easeInOut',
       delay: 1000,
     });
-
-    this.addPhysics(this.key);
   }
 
   spawnHUD() {
@@ -78,14 +78,12 @@ export class Level {
     this.keyIcon = this.scene.add.image(0, 0, 'icon:key');
     this.keyIcon.setOrigin(0, 0);
     this.keyIcon.setPosition(5, 15);
-    this.groups.hud.add(this.keyIcon);
   }
 
   spawnCoinIcon() {
     this.coinIcon = this.scene.add.image(0, 0, 'icon:coin');
     this.coinIcon.setOrigin(0, 0);
     this.coinIcon.setPosition(this.keyIcon.x + this.keyIcon.width + 10, 10);
-    this.groups.hud.add(this.coinIcon);
   }
 
   spawnScoreText() {
@@ -108,69 +106,59 @@ export class Level {
     );
   }
 
-  spawnHero(hero) {
-    this.hero = new Hero(this.scene, hero.x, hero.y);
-    this.groups.players.add(this.hero, true);
+  spawnSpiders(spiders: any[]) {
+    this.spiders = [];
+    spiders.forEach((spider) => {
+      const sprite = new Spider(this.scene, spider.x, spider.y);
+      this.spiders.push(sprite);
+      this.spidersGroup.add(sprite, true);
+    });
+  }
 
-    // Now that hero has been added to the scene...
+  spawnEnemyWalls(platforms: any[]) {
+    platforms.forEach((platform) => {
+      this.spawnEnemyWall(platform.x, platform.y, 'left');
+      this.spawnEnemyWall(platform.x + platform.width, platform.y, 'right');
+    });
+  }
+
+  spawnEnemyWall(x: number, y: number, side: string) {
+    const wall = this.enemyWalls.create(x, y, 'invisible-wall');
+    wall.setOrigin(side === 'left' ? 1 : 0, 1);
+    wall.visible = false;
+  }
+
+  spawnCoins(coins: any[]) {
+    coins.forEach((coin) => {
+      const sprite = this.scene.add.sprite(coin.x, coin.y, 'coin');
+      sprite.setOrigin(0.5, 0.5);
+      sprite.anims.play(this.animations.rotate, true);
+      this.coins.add(sprite, true);
+    });
+  }
+
+  spawnHero(hero: any) {
+    this.hero = new Hero(this.scene, hero.x, hero.y);
+    this.scene.physics.add.existing(this.hero);
+    this.scene.add.existing(this.hero);
+
+    // Now that the hero has a physics body...
     this.hero.setBounce(0.3);
     this.hero.setCollideWorldBounds(true);
   }
 
-  spawnSpiders(spiders) {
-    spiders.forEach((spider) => {
-      const _spider = new Spider(this.scene, spider.x, spider.y);
-      this.spiders = [...this.spiders, _spider];
-      this.groups.spiders.add(_spider, true);
-    });
-  }
-
-  spawnCoins(coins) {
-    coins.forEach((coin) => {
-      const _coin = this.spawnCoin(coin);
-      this.groups.coins.add(_coin, true);
-    });
-  }
-
-  spawnCoin(coin) {
-    const _coin = this.scene.add.sprite(coin.x, coin.y, 'coin');
-    _coin.setOrigin(0.5, 0.5);
-    _coin.anims.play(this.animations.rotate, true);
-    return _coin;
-  }
-
-  spawnPlatforms(platforms) {
-    platforms.forEach((platform) => {
-      const _platform = this.spawnPlatform(platform);
-      this.platforms.add(_platform);
-    });
-  }
-
-  spawnPlatform(platform) {
-    const _platform = this.scene.add.sprite(
-      platform.x,
-      platform.y,
-      platform.image
-    );
-    _platform.setOrigin(0, 0);
-    return _platform;
-  }
-
-  spawnEnemyWalls(platforms) {
-    platforms.forEach((platform) => {
-      const left = this.spawnEnemyWall(platform.x, platform.y, 'left');
-      const right = this.spawnEnemyWall(
-        platform.x + platform.width,
-        platform.y,
-        'right'
+  spawnDecorations(decorations: any[]) {
+    // Grass, flowers and signs: pure scenery, no physics. Each entry picks a
+    // frame from the decoration spritesheet.
+    decorations.forEach((decoration) => {
+      const sprite = this.scene.add.image(
+        decoration.x,
+        decoration.y,
+        'decoration',
+        decoration.frame
       );
+      sprite.setOrigin(0, 0);
     });
-  }
-
-  spawnEnemyWall(x, y, side) {
-    const wall = this.groups.enemyWalls.create(x, y, 'invisible-wall');
-    wall.setOrigin(side === 'left' ? 1 : 0, 1);
-    wall.visible = false;
   }
 
   spawnBG() {
@@ -178,7 +166,15 @@ export class Level {
     bg.setOrigin(0, 0);
   }
 
-  addPhysics(gameObject, isStatic?) {
-    this.scene.physics.add.existing(gameObject, isStatic);
+  spawnPlatforms(platforms: any[]) {
+    platforms.forEach((platform) => {
+      const sprite = this.scene.add.sprite(
+        platform.x,
+        platform.y,
+        platform.image
+      );
+      sprite.setOrigin(0, 0);
+      this.platforms.add(sprite);
+    });
   }
 }

@@ -5,21 +5,22 @@
 		"strict": true,
 		"noImplicitAny": false,
 		"noEmit": true,
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
 		"allowJs": true,
 		"jsx": "preserve",
 		"importHelpers": true,
-		"moduleResolution": "node",
+		"moduleResolution": "bundler",
 		"experimentalDecorators": true,
 		"esModuleInterop": true,
 		"allowSyntheticDefaultImports": true,
 		"sourceMap": true,
-		"baseUrl": "./src",
 		"paths": {
-		  "~/*": ["./*"]
+		  "~/*": ["./src/*"]
 		},
 		"typeRoots": [
 			"node_modules/@types",
-			"node_module/phaser/types"
+			"node_modules/phaser/types"
 		],
 		"types": [
 			"phaser"

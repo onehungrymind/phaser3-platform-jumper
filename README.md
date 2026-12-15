@@ -1,8 +1,6 @@
-# DRAFT: Phaser 3 Platform Jumper
+# Phaser Platform Jumper
 
-NOTE: This project is a work in progress and so major pieces of functionality are missing.
-
-This project is the companion project to the [Phaser 3 Platform Jumper Workshop](https://idyllic-torrone-cf0e08.netlify.app/). 
+This project is the companion project to the [Phaser Platform Jumper Workshop](https://idyllic-torrone-cf0e08.netlify.app/). 
 
 ![image](./public/screenshots/game.png)
 
@@ -10,25 +8,30 @@ This project is the companion project to the [Phaser 3 Platform Jumper Workshop]
 
 Follow the steps below to run the game.
 
-1. Clone this repo
-1. Run `npm install`
-1. Run `npm start`
-1. Navigate to the URL in your console which should be [http://localhost:8000/](http://localhost:8000/)
-
-```javascript
-{
-	"scripts": {
-		"start": "vite",
-		"build": "tsc && vite build",
-		"preview": "vite preview"
-	},
-}
+```bash
+git clone https://github.com/onehungrymind/phaser3-platform-jumper.git
+cd phaser3-platform-jumper
+npm install
+npm start
 ```
 
-## The Inspiration
-This project is a 2D jumper game built in Phaser 3 that was heavily influenced by the excellent [HTML5 Games Workshop](https://mozdevs.github.io/html5-games-workshop/en/guides/platformer/start-here/) from [Mozilla](https://mozilla.org/).
+Then open http://localhost:8000. Arrow keys to run and jump. Grab the key, then get to the door.
 
-With the release of Phaser 3, a significant number of breaking changes were introduced, necessitating a complete rewrite of the game. I am incredibly thankful for the original post, as it was the doorway to my love and appreciation for Phaser.
+## The Workshop Steps
+
+The workshop is split into 16 steps, one tag per step on the `v4-workshop` branch, from `step-00-start` to `step-15-finishing-touches`. Jump to any step and see what it adds...
+
+```bash
+git switch --detach step-07-jumping
+git diff step-06-physics step-07-jumping
+```
+
+The original 2023 Phaser 3 version of the code is tagged `original-2023`.
+
+## The Inspiration
+This project is a 2D jumper game built in Phaser 4 that was heavily influenced by the excellent [HTML5 Games Workshop](https://mozdevs.github.io/html5-games-workshop/en/guides/platformer/start-here/) from [Mozilla](https://mozilla.org/).
+
+With the release of Phaser 3, a significant number of breaking changes were introduced, necessitating a complete rewrite of the game. I am incredibly thankful for the original post, as it was the doorway to my love and appreciation for Phaser. The game has since moved to Phaser 4.
 
 ## The Art Assets
 

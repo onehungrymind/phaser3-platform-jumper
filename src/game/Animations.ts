@@ -1,3 +1,7 @@
+import Phaser from 'phaser';
+
+// Central registry of every animation in the game. Each entity looks up its
+// animation names here (e.g. getAnimations('hero').run).
 export class Animations {
   map = {
     spider: {

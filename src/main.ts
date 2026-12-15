@@ -1,5 +1,6 @@
-import Phaser from 'phaser'
+import Phaser from 'phaser';
 
 import { gameConfig } from './game/Config';
 
-export default new Phaser.Game(gameConfig)
+// Create the game. Right now this is a blank canvas — we have no scenes yet.
+export default new Phaser.Game(gameConfig);
