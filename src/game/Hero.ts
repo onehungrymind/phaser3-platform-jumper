@@ -36,6 +36,9 @@ export class Hero extends Phaser.Physics.Arcade.Sprite {
   die() {
     this.dead = true;
     this.anims.play('dyingHero', true);
+    // Switch off physics so the dead hero cannot collect coins or
+    // fight spiders while the camera fades out.
+    this.disableBody();
   }
 
   runRight() {
