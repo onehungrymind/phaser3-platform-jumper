@@ -19,6 +19,13 @@
 >
 > **Line endings (2026-12-14):** `Config.ts`, `Hero.ts`, `Level.ts`, `Play.ts` were
 > CRLF on `v4` and `step-15` only; now LF everywhere. Only `step-15` was rebuilt.
+>
+> **Step 15 rewritten (2026-12-14):** `v4`'s `src/` is now step-14's code plus only
+> the finishing touches (roundPixels, camera flash, key bob, looping background
+> music, level decorations), so `git diff step-14-switching-levels
+> step-15-finishing-touches` is 48 added lines instead of ~380 lines of style churn.
+> Music and decorations were restored from the original `15-finishing-touches`
+> branch; `v4` had loaded the assets but never used them.
 
 How to reproduce the 16-step workshop progression on the **Phaser 4** line using
 **tags instead of branches**. Focus is `v4`; `v3-revival` is intentionally *not*
