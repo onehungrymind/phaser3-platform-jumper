@@ -1,22 +1,26 @@
 import Phaser from 'phaser';
+
 import { Play } from './Play';
 
+// Our main character — now a physics body, so gravity pulls it down and it can
+// land on platforms. Movement is via velocity instead of moving x directly.
 export class Hero extends Phaser.Physics.Arcade.Sprite {
   keys!: Phaser.Types.Input.Keyboard.CursorKeys;
   animations;
   dead = false;
 
-  constructor(scene: Play, x, y) {
+  constructor(scene: Play, x: number, y: number) {
     super(scene, x, y, 'hero');
     this.animations = scene.getAnimations('hero');
     this.setOrigin(0.5, 0.5);
-    this.initKeys(scene);
+    this.keys = scene.input.keyboard!.createCursorKeys();
   }
 
   update() {
     if (this.dead) return; // Hero is dead... do nothing
 
     const body = this.body as Phaser.Physics.Arcade.Body;
+
     if (this.keys.up.isDown && body.touching.down) {
       this.jump();
     } else if (this.keys.left.isDown) {
@@ -33,12 +37,19 @@ export class Hero extends Phaser.Physics.Arcade.Sprite {
     }
   }
 
-  die() {
-    this.dead = true;
-    this.anims.play('dyingHero', true);
-    // Switch off physics so the dead hero cannot collect coins or
-    // fight spiders while the camera fades out.
-    this.disableBody();
+  getAnimationName() {
+    let name = this.animations.stop; // default animation
+    const body = this.body as Phaser.Physics.Arcade.Body;
+
+    if (body.velocity.y > 0) {
+      name = this.animations.jump;
+    } else if (body.velocity.y <= 0 && !body.touching.down) {
+      name = this.animations.fall;
+    } else if (body.velocity.x !== 0 && body.touching.down) {
+      name = this.animations.run;
+    }
+
+    return name;
   }
 
   runRight() {
@@ -60,22 +71,11 @@ export class Hero extends Phaser.Physics.Arcade.Sprite {
     this.scene.sound.play('sfx:jump');
   }
 
-  getAnimationName() {
-    let name = this.animations.stop; // default animation
-    const body = this.body as Phaser.Physics.Arcade.Body;
-
-    if (body.velocity.y > 0) {
-      name = this.animations.jump;
-    } else if (body.velocity.y <= 0 && !body.touching.down) {
-      name = this.animations.fall;
-    } else if (body.velocity.x !== 0 && body.touching.down) {
-      name = this.animations.run;
-    }
-
-    return name;
-  }
-
-  private initKeys(scene: Play) {
-    this.keys = scene.input.keyboard!.createCursorKeys();
+  die() {
+    this.dead = true;
+    this.anims.play('dyingHero', true);
+    // Switch off physics so the dead hero cannot collect coins or
+    // fight spiders while the camera fades out.
+    this.disableBody();
   }
 }
